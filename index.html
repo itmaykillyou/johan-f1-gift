@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Johan — Student 2025 🏁</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+  background: #0a0a0f;
+  color: #f0f0f0;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: #0a0a0f;
+  border-bottom: 3px solid #ff6600;
+  padding: 48px 20px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent, transparent 18px, rgba(255,102,0,0.04) 18px, rgba(255,102,0,0.04) 19px);
+  pointer-events: none;
+}
+
+.flag-stripe { display: flex; justify-content: center; gap: 3px; margin-bottom: 24px; }
+.flag-stripe span { display: block; width: 14px; height: 14px; border-radius: 2px; }
+.fb { background: #111; border: 1px solid #333; }
+.fw { background: #f0f0f0; }
+
+.tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #ff6600; border: 1px solid #ff6600; padding: 4px 12px; border-radius: 2px; margin-bottom: 16px; }
+
+h1 { font-size: clamp(2rem, 9vw, 3.6rem); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; color: #fff; margin-bottom: 6px; }
+h1 span { color: #ff6600; }
+.subtitle { font-size: .85rem; color: #555; letter-spacing: .1em; text-transform: uppercase; margin-top: 8px; margin-bottom: 28px; }
+
+/* ── CAR ── */
+.car-stage {
+  position: relative;
+  height: 100px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.car-stage::after {
+  content: "";
+  position: absolute;
+  bottom: 10px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255,102,0,0.3) 30%, rgba(255,102,0,0.3) 70%, transparent);
+}
+.f1-car {
+  position: absolute;
+  bottom: 12px;
+  left: -260px;
+  width: 220px;
+  height: 66px;
+  animation: drive 3.6s cubic-bezier(.4,0,.2,1) infinite;
+}
+.bl {
+  position: absolute; height: 2px; border-radius: 2px;
+  background: #ff6600; opacity: 0;
+  animation: blurfade 3.6s ease-in-out infinite;
+}
+.bl1 { width: 110px; left: 28%; bottom: 28px; }
+.bl2 { width: 70px;  left: 20%; bottom: 20px; animation-delay: .05s; }
+.bl3 { width: 44px;  left: 16%; bottom: 24px; animation-delay: .1s; }
+
+@keyframes drive {
+  0%   { left: -260px; }
+  42%  { left: calc(50% - 110px); }
+  58%  { left: calc(50% - 110px); }
+  100% { left: calc(100% + 30px); }
+}
+@keyframes blurfade {
+  0%,38%  { opacity: 0; }
+  50%     { opacity: .35; }
+  62%,100%{ opacity: 0; }
+}
+
+.car-label { font-size: .72rem; color: #444; letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; }
+
+/* ── LAYOUT ── */
+.content { max-width: 720px; margin: 0 auto; padding: 36px 16px; }
+
+/* ── STATS ── */
+.stats { display: flex; border: 1px solid #1e1e2e; border-radius: 6px; overflow: hidden; margin-bottom: 28px; }
+.stat { flex: 1; background: #13131a; padding: 16px 8px; text-align: center; border-right: 1px solid #1e1e2e; }
+.stat:last-child { border-right: none; }
+.stat-val { font-size: 1.6rem; font-weight: 900; color: #ff6600; line-height: 1; margin-bottom: 3px; }
+.stat-lbl { font-size: .6rem; text-transform: uppercase; letter-spacing: .14em; color: #444; font-weight: 700; }
+
+/* ── CARD ── */
+.card { background: #13131a; border: 1px solid #1e1e2e; border-radius: 6px; padding: 28px 22px; margin-bottom: 24px; }
+.card-top { border-top: 3px solid #ff6600; }
+.card-left { border-left: 4px solid #ffaa00; border-radius: 6px; }
+
+.slabel { font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #ff6600; margin-bottom: 12px; }
+.card h2 { font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 14px; line-height: 1.2; }
+.card p { font-size: .92rem; line-height: 1.75; color: #b0b0be; margin-bottom: 12px; }
+.card p:last-child { margin-bottom: 0; }
+
+.sig { margin-top: 20px; padding-top: 16px; border-top: 1px solid #1e1e2e; font-size: .84rem; color: #555; }
+.sig strong { color: #fff; }
+
+.budget-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.card-left { display: flex; gap: 14px; align-items: flex-start; }
+.card-left-inner h3 { font-size: .8rem; font-weight: 800; color: #ffaa00; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+.card-left-inner p { font-size: .78rem; color: #666; line-height: 1.6; margin: 0; }
+
+/* ── TABS ── */
+.tab-wrap { margin-bottom: 28px; }
+.tab-nav {
+  display: flex; gap: 6px; margin-bottom: 16px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding-bottom: 2px;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex-shrink: 0;
+  background: #13131a;
+  border: 1px solid #1e1e2e;
+  color: #555;
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+.tab-btn.on { background: #ff6600; border-color: #ff6600; color: #fff; }
+
+.tab-panel { display: none; }
+.tab-panel.on { display: block; }
+
+/* ── TABLE ── */
+.rtable { width: 100%; border-collapse: collapse; }
+.rtable thead tr { border-bottom: 2px solid #ff6600; }
+.rtable th { font-size: .6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #ff6600; padding: 7px 8px; text-align: left; }
+.rtable tbody tr { border-bottom: 1px solid #161622; }
+.rtable tbody tr:last-child { border-bottom: none; }
+.rtable td { padding: 11px 8px; vertical-align: top; line-height: 1.4; }
+.td-flag { font-size: 1rem; width: 26px; }
+.rname { font-weight: 700; color: #fff; display: block; margin-bottom: 1px; font-size: .84rem; }
+.rcir { font-size: .68rem; color: #444; }
+.tdate { font-size: .72rem; color: #666; white-space: nowrap; }
+.tvibe { font-size: .72rem; color: #666; line-height: 1.55; }
+
+.badge { display: inline-block; font-size: 8px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 2px 6px; border-radius: 2px; white-space: nowrap; }
+.b-lo { background: rgba(0,200,100,.1); color: #00c864; border: 1px solid rgba(0,200,100,.2); }
+.b-mi { background: rgba(255,166,0,.1); color: #ffaa00; border: 1px solid rgba(255,166,0,.2); }
+.b-hi { background: rgba(255,60,60,.1); color: #ff5050; border: 1px solid rgba(255,60,60,.2); }
+
+.note { font-size: .68rem; color: #333; font-style: italic; margin-bottom: 10px; }
+
+.wc-note { background: #0f0f18; border: 1px solid #1e1e2e; border-left: 3px solid #9070e0; border-radius: 4px; padding: 12px 16px; margin-top: 14px; }
+.wc-label { font-size: .68rem; font-weight: 700; color: #9070e0; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+.wc-note p { font-size: .75rem; color: #555; line-height: 1.6; margin: 0; }
+
+/* ── CHECKLIST ── */
+.checklist { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.checklist li { display: flex; align-items: flex-start; gap: 8px; font-size: .84rem; color: #b0b0be; line-height: 1.45; }
+.chk { width: 17px; height: 17px; min-width: 17px; background: rgba(255,102,0,.12); border: 1px solid rgba(255,102,0,.35); border-radius: 2px; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.chk svg { width: 9px; height: 9px; stroke: #ff6600; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── PROMISE ── */
+.promise { display: flex; gap: 16px; align-items: flex-start; }
+.p-icon { font-size: 1.7rem; line-height: 1; flex-shrink: 0; }
+.promise h3 { font-size: .8rem; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 7px; }
+.promise p { font-size: .82rem; color: #555; line-height: 1.65; margin: 0; }
+
+/* ── FOOTER ── */
+footer { border-top: 1px solid #111; padding: 18px 16px; text-align: center; font-size: 10px; color: #2a2a2a; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="flag-stripe">
+    <span class="fb"></span><span class="fw"></span><span class="fb"></span><span class="fw"></span>
+    <span class="fb"></span><span class="fw"></span><span class="fb"></span><span class="fw"></span>
+    <span class="fb"></span><span class="fw"></span><span class="fb"></span><span class="fw"></span>
+    <span class="fb"></span><span class="fw"></span><span class="fb"></span><span class="fw"></span>
+  </div>
+  <div class="tag">Student 2025</div>
+  <h1>Johan,<br>du tager <span>til F1</span></h1>
+  <p class="subtitle">A gift from Mum &amp; Dad — with love</p>
+
+  <div class="car-stage">
+    <div class="bl bl1"></div>
+    <div class="bl bl2"></div>
+    <div class="bl bl3"></div>
+    <svg class="f1-car" viewBox="0 0 220 66" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="110" cy="63" rx="82" ry="3.5" fill="#000" opacity="0.4"/>
+      <!-- rear tyre -->
+      <circle cx="52"  cy="52" r="12" fill="#1a1a1a"/>
+      <circle cx="52"  cy="52" r="8"  fill="#252525"/>
+      <circle cx="52"  cy="52" r="2.5" fill="#3a3a3a"/>
+      <!-- front tyre -->
+      <circle cx="170" cy="53" r="9"  fill="#1a1a1a"/>
+      <circle cx="170" cy="53" r="6"  fill="#252525"/>
+      <circle cx="170" cy="53" r="2"  fill="#3a3a3a"/>
+      <!-- floor -->
+      <path d="M44 42 Q56 48 76 50 L164 50 Q182 48 186 42 L180 35 Q164 31 128 30 L82 30 Q56 31 44 35Z" fill="#ff6600"/>
+      <!-- underfloor -->
+      <rect x="46" y="48" width="134" height="4" rx="2" fill="#0f0f0f"/>
+      <!-- body -->
+      <path d="M62 40 Q84 22 122 20 Q154 20 172 28 L178 40Z" fill="#ff6600"/>
+      <!-- cockpit surround -->
+      <path d="M100 24 Q112 13 130 13 Q148 13 155 24Z" fill="#cc5200"/>
+      <!-- cockpit dark -->
+      <path d="M104 24 Q114 16 130 16 Q145 16 151 24Z" fill="#080810"/>
+      <!-- halo -->
+      <path d="M107 20 Q122 9 144 20" stroke="#777" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <!-- nose -->
+      <path d="M172 33 L190 39 L188 43 L178 43Z" fill="#ff6600"/>
+      <path d="M188 39 L202 41 L200 45 L188 43Z" fill="#b34700"/>
+      <!-- rear wing -->
+      <rect x="34" y="27" width="20" height="4" rx="2" fill="#1e1e1e"/>
+      <rect x="32" y="31" width="24" height="2.5" rx="1.2" fill="#2a2a2a"/>
+      <rect x="40" y="25" width="2" height="14" rx="1" fill="#2a2a2a"/>
+      <rect x="48" y="25" width="2" height="14" rx="1" fill="#2a2a2a"/>
+      <!-- front wing -->
+      <rect x="176" y="46" width="30" height="2.5" rx="1.2" fill="#1e1e1e"/>
+      <rect x="180" y="43" width="24" height="2.5" rx="1.2" fill="#2a2a2a"/>
+      <!-- number + branding -->
+      <text x="90"  y="45" font-family="Arial Black,sans-serif" font-size="9"  font-weight="900" fill="#fff" letter-spacing="-0.5">81</text>
+      <rect x="118" y="33" width="26" height="7" rx="1.5" fill="rgba(0,0,0,.25)"/>
+      <text x="120" y="40" font-family="Arial,sans-serif" font-size="6" font-weight="700" fill="#fff" letter-spacing="1">MCL</text>
+      <!-- speed lines -->
+      <line x1="24" y1="35" x2="0"   y2="34" stroke="#ff6600" stroke-width="1.5" opacity=".5"/>
+      <line x1="22" y1="40" x2="-4"  y2="41" stroke="#ff8833" stroke-width="1"   opacity=".4"/>
+      <line x1="26" y1="30" x2="4"   y2="28" stroke="#ff6600" stroke-width="1"   opacity=".3"/>
+    </svg>
+  </div>
+  <p class="car-label">#81 · Oscar Piastri · McLaren F1 Team</p>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val">1</div><div class="stat-lbl">Race Weekend</div></div>
+    <div class="stat"><div class="stat-val">2</div><div class="stat-lbl">Billetter</div></div>
+    <div class="stat"><div class="stat-val">#81</div><div class="stat-lbl">Piastri</div></div>
+    <div class="stat"><div class="stat-val">∞</div><div class="stat-lbl">Memories</div></div>
+  </div>
+
+  <div class="card card-top">
+    <div class="slabel">Til Johan — fra os</div>
+    <h2>Tillykke med studentereksamen, Johan 🏁</h2>
+    <p>Du har arbejdet hårdt, og vi er utroligt stolte af dig. Som student fortjener du noget helt særligt — noget der er dig. Og hvad er mere dig end en tur til det vildeste motorsportsspektakel i verden?</p>
+    <p>Så her er det: Vi giver dig en tur til et <strong>motor-race i Europa</strong> — et rigtig race weekend. Tæt på banen, i stemningen, mens #81 brænder dæk af.</p>
+    <p>Det bedste af det hele? <em>Du vælger selv løbet.</em> Vi planlægger det sammen.</p>
+    <div class="sig">Med al vores kærlighed — <strong>Far &amp; mor</strong> ❤️</div>
+  </div>
+
+  <div class="card card-left">
+    <div class="budget-icon">💰</div>
+    <div class="card-left-inner">
+      <h3>Vores budget: ca. 15.000 DKK</h3>
+      <p>Det rækker til <strong style="color:#c0c0c8">billetter + fly + hotel</strong> til de fleste europæiske løb. <span style="color:#ff5050">Høj</span> kræver prioritering. <span style="color:#00c864">Lav</span> = god oplevelse uden at sprænge rammen. Monaco VIP er off the table — men det behøver vi heller ikke.</p>
+    </div>
+  </div>
+
+  <!-- TAB SECTION -->
+  <div class="tab-wrap">
+    <div class="slabel">Choose your race</div>
+    <div style="font-size:.95rem;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px;">Full European Calendar</div>
+    <p style="font-size:.78rem;color:#555;margin-bottom:16px;line-height:1.6;">Kommende løb i 2026 og 2027 — plus Le Mans 2027 som wildcard. Vi planlægger det sammen.</p>
+
+    <div class="tab-nav" role="tablist">
+      <button class="tab-btn on"  type="button" data-for="p2026">F1 · 2026</button>
+      <button class="tab-btn"     type="button" data-for="p2027">F1 · 2027</button>
+      <button class="tab-btn"     type="button" data-for="plem">Le Mans · 2027</button>
+    </div>
+
+    <!-- 2026 — only races after 26 June 2026 -->
+    <div id="p2026" class="tab-panel on">
+      <p class="note">Kommende løb i 2026 — Monaco, Spanien og Østrig er afviklet.</p>
+      <table class="rtable">
+        <thead><tr><th></th><th>Grand Prix</th><th>Dato</th><th>Budget</th><th>Vibes</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="td-flag">🇬🇧</td>
+            <td><span class="rname">British GP</span><span class="rcir">Silverstone</span></td>
+            <td class="tdate">Jul 2026</td>
+            <td><span class="badge b-mi">Mid</span></td>
+            <td class="tvibe">McLaren hjemmebane — Piastri med massiv crowd-opbakning. Copse, Maggotts, Becketts. 2026 starter en ny F1-æra.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇧🇪</td>
+            <td><span class="rname">Belgian GP</span><span class="rcir">Circuit de Spa-Francorchamps</span></td>
+            <td class="tdate">Jul 2026</td>
+            <td><span class="badge b-mi">Mid</span></td>
+            <td class="tvibe">Eau Rouge, Raidillon, Pouhon. Dramatisk vejr, høje hastigheder og en rå, episk stemning i skovene.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇭🇺</td>
+            <td><span class="rname">Hungarian GP</span><span class="rcir">Hungaroring · Budapest</span></td>
+            <td class="tdate">Aug 2026</td>
+            <td><span class="badge b-lo">Lav</span></td>
+            <td class="tvibe">Teknisk og tæt racing i sommervarmen. Budapest er en fantastisk by. Fan-venlig og god value for money.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇳🇱</td>
+            <td><span class="rname">Dutch GP</span><span class="rcir">Circuit Zandvoort</span></td>
+            <td class="tdate">Aug/Sep 2026</td>
+            <td><span class="badge b-mi">Mid</span></td>
+            <td class="tvibe">Ikonisk klitbane. De nye 2026-biler her vil se vanvittige ud. Europas vildeste crowd. Amsterdam ét tog væk.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇮🇹</td>
+            <td><span class="rname">Italian GP</span><span class="rcir">Autodromo di Monza</span></td>
+            <td class="tdate">Sep 2026</td>
+            <td><span class="badge b-mi">Mid</span></td>
+            <td class="tvibe">Monza vil altid forblive ikonisk. De nye 2026 power units på verdens hurtigste circuit — det bliver historisk.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 2027 -->
+    <div id="p2027" class="tab-panel">
+      <p class="note">2027-kalenderen er ikke annonceret endnu. Forventede europæiske løb baseret på faste runder.</p>
+      <table class="rtable">
+        <thead><tr><th></th><th>Grand Prix</th><th>Ca. dato</th><th>Budget</th><th>Vibes</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="td-flag">🇲🇨</td>
+            <td><span class="rname">Monaco GP</span><span class="rcir">Circuit de Monaco</span></td>
+            <td class="tdate">Maj 2027</td>
+            <td><span class="badge b-hi">Høj</span></td>
+            <td class="tvibe">Monaco er uforandret. Piastri vil i 2027 være midt i sin bedste sæson. Men stadig dyr.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇪🇸</td>
+            <td><span class="rname">Spanish GP</span><span class="rcir">Circuit de Barcelona-Catalunya</span></td>
+            <td class="tdate">Jun 2027</td>
+            <td><span class="badge b-mi">Mid</span></td>
+            <td class="tvibe">Barcelona er en fast del af den europæiske kalender. Nem at nå, godt vejr, altid underholdende racing.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇦🇹</td>
+            <td><span class="rname">Austrian GP</span><span class="rcir">Red Bull Ring · Spielberg</span></td>
+            <td class="tdate">Jun/Jul 2027</td>
+            <td><span class="badge b-lo">Lav</span></td>
+            <td class="tvibe">Alperne som baggrund, tight racing og en særlig fan-kultur. Stadig en af de billigste og smukkeste weekender.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇬🇧</td>
+            <td><span class="rname">British GP</span><span class="rcir">Silverstone</span></td>
+            <td class="tdate">Jul 2027</td>
+            <td><span class="badge b-mi">Mid</span></td>
+            <td class="tvibe">Piastri og McLaren på hjemmebane — i 2027 er han en etableret stjerne. Silverstone-crowdet er varmt og passioneret.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇧🇪</td>
+            <td><span class="rname">Belgian GP</span><span class="rcir">Circuit de Spa-Francorchamps</span></td>
+            <td class="tdate">Jul 2027</td>
+            <td><span class="badge b-mi">Mid</span></td>
+            <td class="tvibe">Spa er tidløs. Uanset regelæra er Eau Rouge og Raidillon en oplevelse man aldrig glemmer.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇭🇺</td>
+            <td><span class="rname">Hungarian GP</span><span class="rcir">Hungaroring · Budapest</span></td>
+            <td class="tdate">Aug 2027</td>
+            <td><span class="badge b-lo">Lav</span></td>
+            <td class="tvibe">Budapest i august er en drøm. Billig weekend, smuk by og god racing. Perfekt kombination af kultur og motorsport.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇳🇱</td>
+            <td><span class="rname">Dutch GP</span><span class="rcir">Circuit Zandvoort</span></td>
+            <td class="tdate">Aug/Sep 2027</td>
+            <td><span class="badge b-mi">Mid</span></td>
+            <td class="tvibe">Zandvoort er blevet en fast favorit. Klitter, hav og et vanvittigt crowd. Amsterdam ét tog væk fra banen.</td>
+          </tr>
+          <tr>
+            <td class="td-flag">🇮🇹</td>
+            <td><span class="rname">Italian GP</span><span class="rcir">Autodromo di Monza</span></td>
+            <td class="tdate">Sep 2027</td>
+            <td><span class="badge b-mi">Mid</span></td>
+            <td class="tvibe">Monza er altid Monza. Templet for hastighed. Tifosi i orange og den særlige lyd af F1-biler på fuld power.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Le Mans -->
+    <div id="plem" class="tab-panel">
+      <table class="rtable">
+        <thead><tr><th></th><th>Race</th><th>Dato</th><th>Budget</th><th>Vibes</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="td-flag">🇫🇷</td>
+            <td><span class="rname">24 Hours of Le Mans 2027</span><span class="rcir">Circuit de la Sarthe · Le Mans, Frankrig</span></td>
+            <td class="tdate">Jun 2027</td>
+            <td><span class="badge b-lo">Lav</span></td>
+            <td class="tvibe">24 timers udholdenhedsracingklassiker. Nattekørsel, LMP-prototyper og GT-biler. Man camper, spiser, og ser biler køre hele natten. Toyota, Ferrari, Porsche, Peugeot kæmper i 24 timer. Billetter overraskende billige — stemningen unik og legendarisk.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="wc-note">
+        <div class="wc-label">Wildcard note</div>
+        <p>Le Mans er ikke F1 — men det er en af de største motorsportoplevelser i verden. Ingen Piastri, men det fulde 24-timers format er noget man aldrig glemmer. Og budgettet rækker langt her.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checklist -->
+  <div style="margin-bottom:24px;">
+    <div class="slabel">What's in the box</div>
+    <div style="font-size:.95rem;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px;">Hvad indeholder gaven</div>
+    <ul class="checklist">
+      <li><div class="chk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>To billetter til race-weekenden</li>
+      <li><div class="chk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Transport til og fra løbet</li>
+      <li><div class="chk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Overnatning ved banen</li>
+      <li><div class="chk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Du vælger løbet — vi planlægger det sammen</li>
+      <li><div class="chk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>Fri til at råbe på #81 Piastri</li>
+      <li><div class="chk"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>En oplevelse vi aldrig glemmer</li>
+    </ul>
+  </div>
+
+  <!-- Promise -->
+  <div class="card">
+    <div class="promise">
+      <div class="p-icon">🏆</div>
+      <div>
+        <h3>This is just the beginning</h3>
+        <p>Det her er ikke bare et løb — det er en oplevelse. Et øjeblik du vil huske resten af livet. Vi er stolte af dig, Johan, og vi glæder os til at fejre dig på den allerbedste måde — far og mor.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Made with IBM Bob &nbsp;·&nbsp; En gave fra far &amp; mor til Johan &nbsp;·&nbsp; Student 2025</footer>
+
+<script>
+(function () {
+  var nav = document.querySelector('.tab-nav');
+  if (!nav) return;
+
+  nav.addEventListener('click', function (e) {
+    var btn = e.target;
+    if (!btn.classList.contains('tab-btn')) return;
+
+    var target = btn.getAttribute('data-for');
+    if (!target) return;
+
+    // buttons
+    var btns = nav.querySelectorAll('.tab-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+    btn.classList.add('on');
+
+    // panels
+    var panels = document.querySelectorAll('.tab-panel');
+    for (var j = 0; j < panels.length; j++) panels[j].classList.remove('on');
+    var panel = document.getElementById(target);
+    if (panel) panel.classList.add('on');
+  });
+
+  // also handle touchend for iOS
+  nav.addEventListener('touchend', function (e) {
+    var btn = e.target;
+    if (!btn.classList.contains('tab-btn')) return;
+    e.preventDefault();
+    btn.click();
+  });
+}());
+</script>
+</body>
+</html>
